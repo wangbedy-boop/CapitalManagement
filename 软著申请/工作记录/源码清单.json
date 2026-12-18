@@ -1,0 +1,237 @@
+[
+  {
+    "file": "app\\public\\index.html",
+    "lines": 79,
+    "sha256": "7900057683a43d6a88df41472dcf6e76f5dedb98a406fe9ad3525592269abfef"
+  },
+  {
+    "file": "app\\public\\js\\api.js",
+    "lines": 63,
+    "sha256": "02783fc76f97cf01cffb781cfe5b7408f5d4879cde9af22ab9b91e39aea32d00"
+  },
+  {
+    "file": "app\\public\\js\\app.js",
+    "lines": 328,
+    "sha256": "6b0c507a00951b7e8f879b796ee3654aea98c42f252490336559b126fa3710c5"
+  },
+  {
+    "file": "app\\public\\js\\assistant.js",
+    "lines": 116,
+    "sha256": "dd5a80bfb0d0b685b4ea6dcfcb1f1be0b5b5431a2f53f9e8eac46eb2b2a12d1c"
+  },
+  {
+    "file": "app\\public\\js\\purchase-views.js",
+    "lines": 435,
+    "sha256": "313ed3af53fefe9f8c30cfeba60dfa10c36c87a55eec5b5b1dc69ffe2ed26e4e"
+  },
+  {
+    "file": "app\\public\\js\\sale-views.js",
+    "lines": 1078,
+    "sha256": "b2fb46e1d9e15391769b17a922e232d3c3410bc111d74b621c805e564132fd8f"
+  },
+  {
+    "file": "app\\public\\js\\views.js",
+    "lines": 1979,
+    "sha256": "dd79aaf8dba8ddb1469bda335aeec3cfa3c952be9157bb6cc9100c643b896fd1"
+  },
+  {
+    "file": "app\\public\\js\\warehouse-views.js",
+    "lines": 130,
+    "sha256": "bd2491562736164479dc6054e97e7adfb09065edbbbf964703abb95667db844e"
+  },
+  {
+    "file": "app\\public\\style.css",
+    "lines": 212,
+    "sha256": "e370e6fab229fbc8dc51cd605b8f08e3580d49d7fa5f346574d50122d60e7c2e"
+  },
+  {
+    "file": "app\\server\\auth.js",
+    "lines": 213,
+    "sha256": "e2c87b9924c176d187f2dcac538cfcae48b06712a27339be37cc400eb9a3d2ae"
+  },
+  {
+    "file": "app\\server\\db.js",
+    "lines": 1139,
+    "sha256": "7d19ac0d35a0d6c88221cac289c67c000bd6ff0ccd529d16218b6d949757a0d9"
+  },
+  {
+    "file": "app\\server\\index.js",
+    "lines": 280,
+    "sha256": "ab1e77d99a06b62eced793c223aadce2915bbc82b1aa50d4ccf8b655e229637d"
+  },
+  {
+    "file": "app\\server\\modules\\account.js",
+    "lines": 184,
+    "sha256": "ed5bf2785e829a14497a45ab1da28a18cf48128090ff42f4ec5d5132614434b4"
+  },
+  {
+    "file": "app\\server\\modules\\assistant.js",
+    "lines": 262,
+    "sha256": "5381cee7fd0cf4575d6671de2edbac6e7c577615f7a97a61b24968a1d1c818ad"
+  },
+  {
+    "file": "app\\server\\modules\\attachment.js",
+    "lines": 73,
+    "sha256": "7e3063bc45bc66bbb0bfc5d0b067ee80fd62e837f0b883ec301be62dec305bde"
+  },
+  {
+    "file": "app\\server\\modules\\auxiliary.js",
+    "lines": 98,
+    "sha256": "3b1d30ff66f8ded97acb0e58f4596a54e693aa9b34bd35952a24acd7b6b791c3"
+  },
+  {
+    "file": "app\\server\\modules\\backup.js",
+    "lines": 248,
+    "sha256": "996d62bfc46802112dd83b4f96cc85927c6ca5e3482437d7ce9472beecf1843c"
+  },
+  {
+    "file": "app\\server\\modules\\bank.js",
+    "lines": 327,
+    "sha256": "f6f00f5e884fe555b1c511984aaf50dc457f1d35f4aa4372ced9a9933626e1e0"
+  },
+  {
+    "file": "app\\server\\modules\\budget.js",
+    "lines": 94,
+    "sha256": "2232748dfed82aab95bfa5883320d1a4561fe94c29cce647cc61ac8f15be85fe"
+  },
+  {
+    "file": "app\\server\\modules\\business.js",
+    "lines": 114,
+    "sha256": "43b583e82f6d1cbe9296473a4fa3ae1cb35c0267608e89b8c97939e781716dd8"
+  },
+  {
+    "file": "app\\server\\modules\\close.js",
+    "lines": 217,
+    "sha256": "3cac0c1d477145d2890551d455811baf1e7b98982a230665596092e8fe877d3c"
+  },
+  {
+    "file": "app\\server\\modules\\company.js",
+    "lines": 231,
+    "sha256": "1869e60180a7b3c38b0ce1aa11f3034beffa10bdd976d6208a464f8a21644138"
+  },
+  {
+    "file": "app\\server\\modules\\export.js",
+    "lines": 832,
+    "sha256": "01978bcdfb0c823918bd0b697168d92c994a52e5f2f6cef7bc9fc70063167659"
+  },
+  {
+    "file": "app\\server\\modules\\import.js",
+    "lines": 137,
+    "sha256": "eaac2628e0663c60733206be8f3e66172766272127a8ea67b452db0436db41c4"
+  },
+  {
+    "file": "app\\server\\modules\\ledger.js",
+    "lines": 144,
+    "sha256": "5651c7a379dddded0373818635c3daa563b554496a4583d4952fea1888341b26"
+  },
+  {
+    "file": "app\\server\\modules\\lock.js",
+    "lines": 77,
+    "sha256": "f5bc6f975904fdf82449ba6b59f172eb07d90a82d1bf39b06f92fd9311855db6"
+  },
+  {
+    "file": "app\\server\\modules\\purchase.js",
+    "lines": 449,
+    "sha256": "2e9a797b214225d2091056092c613654424dbdfb315b2b2a9a4e281269b6fefb"
+  },
+  {
+    "file": "app\\server\\modules\\recurring.js",
+    "lines": 227,
+    "sha256": "f70061396342548e5d4c55066b4d2736c13b5fcf149d1538d748be860ddd8296"
+  },
+  {
+    "file": "app\\server\\modules\\report.js",
+    "lines": 407,
+    "sha256": "2c767d2b0fbb284a4631c958da1ab28665a38df015489c10f741c3988f160b27"
+  },
+  {
+    "file": "app\\server\\modules\\sale.js",
+    "lines": 1291,
+    "sha256": "1b18f75840f65a87b2eecef916437e34dd76a8283299cd2734671d56cf92684c"
+  },
+  {
+    "file": "app\\server\\modules\\settlement.js",
+    "lines": 150,
+    "sha256": "937fb1bfa0bc273fcf027de3a82c1f1e5e7e876aa421d539b1bb61daf47f66b6"
+  },
+  {
+    "file": "app\\server\\modules\\setup.js",
+    "lines": 169,
+    "sha256": "75fb310dac43198b82eef98fcb4692d2098fc805f8960606bc5124e2dc1fa453"
+  },
+  {
+    "file": "app\\server\\modules\\tax.js",
+    "lines": 50,
+    "sha256": "42e241473383ad53fda22d05433cd38603a0eadb62e1b92cdc3824973611bfac"
+  },
+  {
+    "file": "app\\server\\modules\\users.js",
+    "lines": 109,
+    "sha256": "babb33da5bae58b591f0bd632400e39af72d88c955b7ac49cfb21ccb9e926484"
+  },
+  {
+    "file": "app\\server\\modules\\voucher.js",
+    "lines": 524,
+    "sha256": "bc65ad66e529570782ca3a62cf9347125d6a02f97abd2135531be1a947c1e1ca"
+  },
+  {
+    "file": "app\\server\\modules\\warehouse.js",
+    "lines": 176,
+    "sha256": "c74109e6e412bd6cabbdd7d3c5a4f09dfa7738332279657f6dc6898acce5e932"
+  },
+  {
+    "file": "app\\server\\seed\\index.js",
+    "lines": 14,
+    "sha256": "0fd1509d14ba86e7db8fe2a31a65283d74b331adb502ae81b2d013e141d10e38"
+  },
+  {
+    "file": "app\\server\\seed\\purchaseFixture.js",
+    "lines": 110,
+    "sha256": "f572a7e264ba20e026ccf7fd38c9a0081df742e6297dbc51e0e8c85699e3ffae"
+  },
+  {
+    "file": "app\\server\\seed\\saleFixture.js",
+    "lines": 137,
+    "sha256": "af3a9e81428dfda1391f640e97107624561127dba9432c469caba3238b53ffc8"
+  },
+  {
+    "file": "app\\server\\seed\\testAccount.js",
+    "lines": 488,
+    "sha256": "fd3826f52b0b833751bc55fc198262555277760adc0f2f5ab42bb72c2d79f02f"
+  },
+  {
+    "file": "app\\server\\services\\balance.js",
+    "lines": 182,
+    "sha256": "f2b4147d9195e8976c305dbab38f04ab0bf9c1da50921388d6cf0e2e46beee75"
+  },
+  {
+    "file": "app\\server\\services\\lock.js",
+    "lines": 30,
+    "sha256": "02d322939bf471147c536f6c7270eeccc8027933ace5f22317567d9c9cd50d76"
+  },
+  {
+    "file": "app\\server\\services\\receivable.js",
+    "lines": 144,
+    "sha256": "0f1cc39ce066b04791d0fa805f33d50c4eb2a721f3b491145d5fb3f6a381ca42"
+  },
+  {
+    "file": "app\\server\\services\\stock.js",
+    "lines": 32,
+    "sha256": "fc2192d6b73857d7fe0d46e5fa39d2f1755cb95cc510f2108b403e7f5473e31c"
+  },
+  {
+    "file": "app\\server\\services\\xlsx.js",
+    "lines": 124,
+    "sha256": "3623ecb89e0afba4b0c6af48fc0ce548b14fa1d3020fe4d39bf3149c4d8c3905"
+  },
+  {
+    "file": "app\\server\\tools\\export-setup-json.mjs",
+    "lines": 62,
+    "sha256": "f8ce5a7a16fea21ef70e208903ff2ec29241dd9cf61a753c4fdef7ef1ea93452"
+  },
+  {
+    "file": "app\\server\\util.js",
+    "lines": 161,
+    "sha256": "90b3cea31b19594e4ed0ae1a27f61431bdd4f990eaa11b9833afae48aad0c6d0"
+  }
+]

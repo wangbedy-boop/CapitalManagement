@@ -1,0 +1,1221 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "name": "明理工程技术服务有限公司-销售模块配套测试账套",
+    "purpose": "用于 POST /api/setup/import 建账及 server/test/verify-sale.js 自动化端到端验收",
+    "created_date": "2026-11-30",
+    "notes": [
+      "company / accounts / aux / opening 严格对齐 server/modules/setup.js 字段定义。",
+      "注意：现有 setup.js 的 validateSetup 会把 opening 中的 detail 行与 total 行一并计入借贷试算，因此本文件将总账期初放于 opening（借贷严格平衡 535000.00），往来明细单列于 opening_details。"
+    ]
+  },
+  "company": {
+    "name": "明理工程技术服务有限公司",
+    "short_name": "明理技术服务",
+    "credit_code": "",
+    "book_name": "明理技术服务销售测试账套",
+    "main_business": "工程技术咨询、现场技术服务、配套检测设备销售",
+    "company_type": "境内非上市一般企业",
+    "standard": "企业会计准则",
+    "vat_status": "一般纳税人",
+    "currency": "CNY",
+    "enabled_date": "2026-01-01",
+    "original_cutoff_date": "2025-12-31",
+    "voucher_prefix": "记",
+    "voucher_scheme": "general"
+  },
+  "accounts": [
+    {
+      "code": "1001",
+      "name": "库存现金",
+      "category": "资产",
+      "direction": "debit",
+      "sort_order": 10
+    },
+    {
+      "code": "1002",
+      "name": "银行存款",
+      "category": "资产",
+      "direction": "debit",
+      "sort_order": 20
+    },
+    {
+      "code": "100201",
+      "name": "基本户",
+      "category": "资产",
+      "direction": "debit",
+      "sort_order": 21
+    },
+    {
+      "code": "100202",
+      "name": "一般户",
+      "category": "资产",
+      "direction": "debit",
+      "sort_order": 22
+    },
+    {
+      "code": "1122",
+      "name": "应收账款",
+      "category": "资产",
+      "direction": "debit",
+      "sort_order": 30,
+      "aux_config": [
+        {
+          "type": "party",
+          "role": "customer",
+          "required": true
+        },
+        {
+          "type": "project",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "1123",
+      "name": "预付账款",
+      "category": "资产",
+      "direction": "debit",
+      "sort_order": 40,
+      "aux_config": [
+        {
+          "type": "party",
+          "role": "supplier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "1221",
+      "name": "其他应收款",
+      "category": "资产",
+      "direction": "debit",
+      "sort_order": 50,
+      "aux_config": [
+        {
+          "type": "employee",
+          "required": false
+        },
+        {
+          "type": "party",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "1601",
+      "name": "固定资产",
+      "category": "资产",
+      "direction": "debit",
+      "sort_order": 60
+    },
+    {
+      "code": "1602",
+      "name": "累计折旧",
+      "category": "资产",
+      "direction": "credit",
+      "sort_order": 70
+    },
+    {
+      "code": "2001",
+      "name": "短期借款",
+      "category": "负债",
+      "direction": "credit",
+      "sort_order": 110
+    },
+    {
+      "code": "2202",
+      "name": "应付账款",
+      "category": "负债",
+      "direction": "credit",
+      "sort_order": 120,
+      "aux_config": [
+        {
+          "type": "party",
+          "role": "supplier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "2205",
+      "name": "合同负债",
+      "category": "负债",
+      "direction": "credit",
+      "sort_order": 125,
+      "aux_config": [
+        {
+          "type": "party",
+          "role": "customer",
+          "required": true
+        },
+        {
+          "type": "project",
+          "required": false
+        }
+      ]
+    },
+    {
+      "code": "2206",
+      "name": "其他流动负债",
+      "category": "负债",
+      "direction": "credit",
+      "sort_order": 128
+    },
+    {
+      "code": "220601",
+      "name": "待转销项税额",
+      "category": "负债",
+      "direction": "credit",
+      "sort_order": 129
+    },
+    {
+      "code": "2211",
+      "name": "应付职工薪酬",
+      "category": "负债",
+      "direction": "credit",
+      "sort_order": 130
+    },
+    {
+      "code": "2221",
+      "name": "应交税费",
+      "category": "负债",
+      "direction": "credit",
+      "sort_order": 140
+    },
+    {
+      "code": "222101",
+      "name": "增值税进项税额",
+      "category": "负债",
+      "direction": "debit",
+      "sort_order": 141
+    },
+    {
+      "code": "222102",
+      "name": "增值税销项税额",
+      "category": "负债",
+      "direction": "credit",
+      "sort_order": 142
+    },
+    {
+      "code": "222103",
+      "name": "未交增值税",
+      "category": "负债",
+      "direction": "credit",
+      "sort_order": 143
+    },
+    {
+      "code": "2241",
+      "name": "其他应付款",
+      "category": "负债",
+      "direction": "credit",
+      "sort_order": 150
+    },
+    {
+      "code": "224101",
+      "name": "客户待退款",
+      "category": "负债",
+      "direction": "credit",
+      "sort_order": 151,
+      "aux_config": [
+        {
+          "type": "party",
+          "role": "customer",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "4001",
+      "name": "实收资本",
+      "category": "所有者权益",
+      "direction": "credit",
+      "sort_order": 210
+    },
+    {
+      "code": "4103",
+      "name": "本年利润",
+      "category": "所有者权益",
+      "direction": "credit",
+      "sort_order": 220
+    },
+    {
+      "code": "4104",
+      "name": "利润分配",
+      "category": "所有者权益",
+      "direction": "credit",
+      "sort_order": 230
+    },
+    {
+      "code": "410401",
+      "name": "未分配利润",
+      "category": "所有者权益",
+      "direction": "credit",
+      "sort_order": 231
+    },
+    {
+      "code": "6001",
+      "name": "主营业务收入",
+      "category": "损益",
+      "direction": "credit",
+      "sort_order": 310
+    },
+    {
+      "code": "600101",
+      "name": "技术咨询收入",
+      "category": "损益",
+      "direction": "credit",
+      "sort_order": 311,
+      "aux_config": [
+        {
+          "type": "project",
+          "required": true
+        },
+        {
+          "type": "party",
+          "role": "customer",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "600102",
+      "name": "现场服务收入",
+      "category": "损益",
+      "direction": "credit",
+      "sort_order": 312,
+      "aux_config": [
+        {
+          "type": "project",
+          "required": true
+        },
+        {
+          "type": "party",
+          "role": "customer",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "600103",
+      "name": "配套设备收入",
+      "category": "损益",
+      "direction": "credit",
+      "sort_order": 313,
+      "aux_config": [
+        {
+          "type": "project",
+          "required": true
+        },
+        {
+          "type": "party",
+          "role": "customer",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "6401",
+      "name": "主营业务成本",
+      "category": "损益",
+      "direction": "debit",
+      "sort_order": 320
+    },
+    {
+      "code": "6602",
+      "name": "管理费用",
+      "category": "损益",
+      "direction": "debit",
+      "sort_order": 330
+    }
+  ],
+  "aux": {
+    "party": [
+      {
+        "code": "C001",
+        "name": "示例甲建设公司",
+        "is_customer": 1,
+        "is_supplier": 0,
+        "credit_limit": 200000.0,
+        "payment_term_days": 30,
+        "salesperson_code": "E00006",
+        "contact": "张经理 13800001111"
+      },
+      {
+        "code": "C002",
+        "name": "示例丁实业公司",
+        "is_customer": 1,
+        "is_supplier": 0,
+        "credit_limit": 100000.0,
+        "payment_term_days": 30,
+        "salesperson_code": "E00006",
+        "contact": "刘经理 13800002222"
+      },
+      {
+        "code": "V001",
+        "name": "示例乙技术公司",
+        "is_customer": 0,
+        "is_supplier": 1,
+        "contact": "周工 13900003333"
+      },
+      {
+        "code": "V002",
+        "name": "示例丙设备公司",
+        "is_customer": 0,
+        "is_supplier": 1,
+        "contact": "吴工 13900004444"
+      }
+    ],
+    "department": [
+      {
+        "code": "D001",
+        "name": "综合管理部"
+      },
+      {
+        "code": "D002",
+        "name": "工程服务部"
+      },
+      {
+        "code": "D003",
+        "name": "销售部"
+      }
+    ],
+    "employee": [
+      {
+        "code": "E00001",
+        "name": "王宁",
+        "department_code": "D001",
+        "role": "accountant"
+      },
+      {
+        "code": "E00002",
+        "name": "李欣",
+        "department_code": "D001",
+        "role": "cashier"
+      },
+      {
+        "code": "E00003",
+        "name": "赵敏",
+        "department_code": "D001",
+        "role": "admin"
+      },
+      {
+        "code": "E00004",
+        "name": "陈立",
+        "department_code": "D001",
+        "role": "viewer"
+      },
+      {
+        "code": "E00005",
+        "name": "林涛",
+        "department_code": "D003",
+        "role": "sales_manager"
+      },
+      {
+        "code": "E00006",
+        "name": "孙悦",
+        "department_code": "D003",
+        "role": "salesperson"
+      }
+    ],
+    "project": [
+      {
+        "code": "P001",
+        "name": "园区咨询项目"
+      },
+      {
+        "code": "P002",
+        "name": "厂房技术服务项目"
+      }
+    ]
+  },
+  "opening": [
+    {
+      "account_code": "1001",
+      "debit": 5000.0,
+      "credit": 0.0
+    },
+    {
+      "account_code": "100201",
+      "debit": 200000.0,
+      "credit": 0.0
+    },
+    {
+      "account_code": "100202",
+      "debit": 100000.0,
+      "credit": 0.0
+    },
+    {
+      "account_code": "1122",
+      "debit": 80000.0,
+      "credit": 0.0
+    },
+    {
+      "account_code": "1123",
+      "debit": 20000.0,
+      "credit": 0.0
+    },
+    {
+      "account_code": "1221",
+      "debit": 10000.0,
+      "credit": 0.0
+    },
+    {
+      "account_code": "1601",
+      "debit": 120000.0,
+      "credit": 0.0
+    },
+    {
+      "account_code": "1602",
+      "debit": 0.0,
+      "credit": 30000.0
+    },
+    {
+      "account_code": "2001",
+      "debit": 0.0,
+      "credit": 100000.0
+    },
+    {
+      "account_code": "2202",
+      "debit": 0.0,
+      "credit": 60000.0
+    },
+    {
+      "account_code": "2211",
+      "debit": 0.0,
+      "credit": 20000.0
+    },
+    {
+      "account_code": "222103",
+      "debit": 0.0,
+      "credit": 5000.0
+    },
+    {
+      "account_code": "4001",
+      "debit": 0.0,
+      "credit": 300000.0
+    },
+    {
+      "account_code": "410401",
+      "debit": 0.0,
+      "credit": 20000.0
+    }
+  ],
+  "opening_details": [
+    {
+      "account_code": "1122",
+      "debit": 50000.0,
+      "credit": 0.0,
+      "party_code": "C001",
+      "project_code": "P001",
+      "item_no": "C-001",
+      "occur_date": "2025-11-30",
+      "due_date": "2026-01-15",
+      "note": "园区咨询尾款"
+    },
+    {
+      "account_code": "1122",
+      "debit": 30000.0,
+      "credit": 0.0,
+      "party_code": "C002",
+      "project_code": "P002",
+      "item_no": "C-002",
+      "occur_date": "2025-12-20",
+      "due_date": "2026-02-20",
+      "note": "厂房服务尾款"
+    },
+    {
+      "account_code": "1123",
+      "debit": 20000.0,
+      "credit": 0.0,
+      "party_code": "V002",
+      "item_no": "A-001",
+      "occur_date": "2025-12-25",
+      "due_date": "2026-01-20",
+      "note": "设备采购预付款"
+    },
+    {
+      "account_code": "1221",
+      "debit": 6000.0,
+      "credit": 0.0,
+      "employee_code": "E00001",
+      "item_no": "E-001",
+      "occur_date": "2025-12-26",
+      "due_date": "2026-01-10",
+      "note": "王宁差旅备用金"
+    },
+    {
+      "account_code": "1221",
+      "debit": 4000.0,
+      "credit": 0.0,
+      "employee_code": "E00002",
+      "item_no": "E-002",
+      "occur_date": "2025-12-29",
+      "due_date": "2026-01-08",
+      "note": "李欣临时采购备用金"
+    },
+    {
+      "account_code": "2202",
+      "debit": 0.0,
+      "credit": 40000.0,
+      "party_code": "V001",
+      "item_no": "V-001",
+      "occur_date": "2025-12-15",
+      "due_date": "2026-01-15",
+      "note": "外协服务款"
+    },
+    {
+      "account_code": "2202",
+      "debit": 0.0,
+      "credit": 20000.0,
+      "party_code": "V002",
+      "item_no": "V-002",
+      "occur_date": "2025-12-10",
+      "due_date": "2026-01-10",
+      "note": "旧设备尾款"
+    }
+  ],
+  "tax_rates": [
+    {
+      "name": "现代服务 6%",
+      "rate": 0.06,
+      "status": "active",
+      "effective_date": "2026-01-01"
+    },
+    {
+      "name": "货物销售 13%",
+      "rate": 0.13,
+      "status": "active",
+      "effective_date": "2026-01-01"
+    },
+    {
+      "name": "免税 0%",
+      "rate": 0.0,
+      "status": "active",
+      "effective_date": "2026-01-01"
+    }
+  ],
+  "bank_accounts": [
+    {
+      "account_code": "100201",
+      "name": "演示银行基本户",
+      "account_no": "DEMO-BANK-001",
+      "account_holder": "明理工程技术服务有限公司",
+      "bank_name": "演示银行",
+      "branch_name": "上海陆家嘴支行",
+      "currency": "CNY",
+      "opening_book_balance": 200000.0,
+      "opening_statement_balance": 198000.0,
+      "status": "active"
+    },
+    {
+      "account_code": "100202",
+      "name": "演示银行一般户",
+      "account_no": "DEMO-BANK-002",
+      "account_holder": "明理工程技术服务有限公司",
+      "bank_name": "演示银行",
+      "branch_name": "上海张江支行",
+      "currency": "CNY",
+      "opening_book_balance": 100000.0,
+      "opening_statement_balance": 100000.0,
+      "status": "active"
+    }
+  ],
+  "sale_account_mapping": {
+    "ar_account_code": "1122",
+    "advance_account_code": "2205",
+    "income_account_code": "600101",
+    "vat_output_account_code": "222102",
+    "pending_vat_account_code": "220601",
+    "customer_refund_account_code": "224101"
+  },
+  "sale_items": [
+    {
+      "code": "SRV-001",
+      "name": "工程技术咨询服务",
+      "item_type": "service",
+      "spec": "按项目里程碑",
+      "unit": "项",
+      "default_price": 100000.0,
+      "price_tax_included": 0,
+      "default_tax_rate_name": "现代服务 6%",
+      "default_income_account_code": "600101",
+      "status": "active"
+    },
+    {
+      "code": "SRV-002",
+      "name": "现场技术支持服务",
+      "item_type": "service",
+      "spec": "现场派驻",
+      "unit": "人天",
+      "default_price": 2000.0,
+      "price_tax_included": 0,
+      "default_tax_rate_name": "现代服务 6%",
+      "default_income_account_code": "600102",
+      "status": "active"
+    },
+    {
+      "code": "SRV-003",
+      "name": "年度运维服务（按月）",
+      "item_type": "service",
+      "spec": "月度巡检",
+      "unit": "月",
+      "default_price": 10000.0,
+      "price_tax_included": 0,
+      "default_tax_rate_name": "现代服务 6%",
+      "default_income_account_code": "600102",
+      "status": "active"
+    },
+    {
+      "code": "GDS-001",
+      "name": "配套检测终端设备",
+      "item_type": "goods",
+      "spec": "ML-2026型",
+      "unit": "台",
+      "default_price": 5000.0,
+      "price_tax_included": 0,
+      "default_tax_rate_name": "货物销售 13%",
+      "default_income_account_code": "600103",
+      "status": "active"
+    }
+  ],
+  "sale_opening_invoices": [
+    {
+      "invoice_no": "SI-OPEN-001",
+      "customer_code": "C001",
+      "project_code": "P001",
+      "department_code": "D003",
+      "salesperson_code": "E00006",
+      "invoice_date": "2025-11-30",
+      "voucher_date": "2025-11-30",
+      "due_date": "2026-01-15",
+      "item_no": "C-001",
+      "tax_included": 1,
+      "untaxed_amount": 47169.81,
+      "tax_amount": 2830.19,
+      "total_amount": 50000.0,
+      "is_opening": 1,
+      "opening_item_no": "C-001",
+      "status": "confirmed",
+      "expect_push_blocked": true
+    },
+    {
+      "invoice_no": "SI-OPEN-002",
+      "customer_code": "C002",
+      "project_code": "P002",
+      "department_code": "D003",
+      "salesperson_code": "E00006",
+      "invoice_date": "2025-12-20",
+      "voucher_date": "2025-12-20",
+      "due_date": "2026-02-20",
+      "item_no": "C-002",
+      "tax_included": 1,
+      "untaxed_amount": 28301.89,
+      "tax_amount": 1698.11,
+      "total_amount": 30000.0,
+      "is_opening": 1,
+      "opening_item_no": "C-002",
+      "status": "confirmed",
+      "expect_push_blocked": true
+    }
+  ],
+  "main_scenarios_2026_01": [
+    {
+      "case_id": "S01",
+      "ref_finance_index": "J01",
+      "title": "收回甲公司期初部分欠款（40,000.00元）",
+      "doc_type": "sale_receipt",
+      "data": {
+        "receipt_no": "SR-202601-0001",
+        "customer_code": "C001",
+        "bank_account_no": "DEMO-BANK-001",
+        "receipt_type": "receipt",
+        "receipt_date": "2026-01-03",
+        "amount": 40000.0,
+        "unallocated_amount": 0.0,
+        "bank_ref_no": "B003",
+        "allocations": [
+          {
+            "invoice_no": "SI-OPEN-001",
+            "item_no": "C-001",
+            "amount": 40000.0
+          }
+        ]
+      },
+      "expected_voucher_lines": [
+        {
+          "direction": "debit",
+          "account_code": "100201",
+          "amount": 40000.0,
+          "bank_account_no": "DEMO-BANK-001"
+        },
+        {
+          "direction": "credit",
+          "account_code": "1122",
+          "amount": 40000.0,
+          "party_code": "C001",
+          "project_code": "P001",
+          "item_no": "C-001"
+        }
+      ],
+      "expected_settlement": {
+        "src_type": "opening",
+        "item_no": "C-001",
+        "pay_type": "line",
+        "amount": 40000.0
+      }
+    },
+    {
+      "case_id": "S02",
+      "ref_finance_index": "J12",
+      "title": "甲公司园区咨询全链路（报价→订单→验收→结算确认收入100,000.00+销项税6,000.00）",
+      "doc_type": "full_flow",
+      "quote": {
+        "quote_no": "QT-202601-0001",
+        "customer_code": "C001",
+        "project_code": "P001",
+        "department_code": "D003",
+        "salesperson_code": "E00006",
+        "quote_date": "2026-01-05",
+        "valid_until": "2026-01-20",
+        "tax_included": 0,
+        "items": [
+          {
+            "item_code": "SRV-001",
+            "qty": 1,
+            "unit_price": 100000.0,
+            "discount": 0.0,
+            "tax_rate_name": "现代服务 6%",
+            "untaxed_amount": 100000.0,
+            "tax_amount": 6000.0,
+            "total_amount": 106000.0
+          }
+        ],
+        "untaxed_amount": 100000.0,
+        "tax_amount": 6000.0,
+        "discount_amount": 0.0,
+        "total_amount": 106000.0,
+        "expect_voucher_created": false
+      },
+      "order": {
+        "order_no": "SO-202601-0001",
+        "quote_no": "QT-202601-0001",
+        "contract_no": "HT-2026-001",
+        "order_date": "2026-01-08",
+        "delivery_date": "2026-01-15",
+        "payment_terms": "验收后30天内付款",
+        "expect_voucher_created": false
+      },
+      "delivery": {
+        "delivery_no": "DN-202601-0001",
+        "order_no": "SO-202601-0001",
+        "delivery_date": "2026-01-15",
+        "delivery_type": "service_accept",
+        "quantity": 1,
+        "amount": 106000.0,
+        "accepted": 1,
+        "expect_voucher_created": false
+      },
+      "invoice": {
+        "invoice_no": "SI-202601-0001",
+        "order_no": "SO-202601-0001",
+        "delivery_no": "DN-202601-0001",
+        "customer_code": "C001",
+        "project_code": "P001",
+        "department_code": "D003",
+        "salesperson_code": "E00006",
+        "invoice_date": "2026-01-15",
+        "voucher_date": "2026-01-15",
+        "due_date": "2026-02-15",
+        "item_no": "C-003",
+        "tax_included": 0,
+        "untaxed_amount": 100000.0,
+        "tax_amount": 6000.0,
+        "total_amount": 106000.0,
+        "tax_invoice_no": "26310000000000012345",
+        "tax_invoice_date": "2026-01-15",
+        "tax_invoice_verified": 0,
+        "items": [
+          {
+            "item_code": "SRV-001",
+            "qty": 1,
+            "unit_price": 100000.0,
+            "tax_rate_name": "现代服务 6%",
+            "tax_rate": 0.06,
+            "untaxed_amount": 100000.0,
+            "tax_amount": 6000.0,
+            "total_amount": 106000.0
+          }
+        ]
+      },
+      "expected_voucher_lines": [
+        {
+          "direction": "debit",
+          "account_code": "1122",
+          "amount": 106000.0,
+          "party_code": "C001",
+          "project_code": "P001",
+          "item_no": "C-003",
+          "due_date": "2026-02-15"
+        },
+        {
+          "direction": "credit",
+          "account_code": "600101",
+          "amount": 100000.0,
+          "party_code": "C001",
+          "project_code": "P001",
+          "tax_rate": 0.06,
+          "tax_base_amount": 100000.0,
+          "tax_amount": 6000.0
+        },
+        {
+          "direction": "credit",
+          "account_code": "222102",
+          "amount": 6000.0,
+          "tax_rate": 0.06,
+          "tax_base_amount": 100000.0,
+          "tax_amount": 6000.0
+        }
+      ],
+      "expected_business_source_status_after_post": "posted"
+    },
+    {
+      "case_id": "S03",
+      "ref_finance_index": "J13",
+      "title": "甲公司一笔收款70,000.00元同时结清期初尾款10,000.00与本月新单60,000.00",
+      "doc_type": "sale_receipt",
+      "data": {
+        "receipt_no": "SR-202601-0002",
+        "customer_code": "C001",
+        "bank_account_no": "DEMO-BANK-001",
+        "receipt_type": "receipt",
+        "receipt_date": "2026-01-16",
+        "amount": 70000.0,
+        "unallocated_amount": 0.0,
+        "bank_ref_no": "B010",
+        "allocations": [
+          {
+            "invoice_no": "SI-OPEN-001",
+            "item_no": "C-001",
+            "amount": 10000.0
+          },
+          {
+            "invoice_no": "SI-202601-0001",
+            "item_no": "C-003",
+            "amount": 60000.0
+          }
+        ]
+      },
+      "expected_voucher_lines": [
+        {
+          "direction": "debit",
+          "account_code": "100201",
+          "amount": 70000.0,
+          "bank_account_no": "DEMO-BANK-001"
+        },
+        {
+          "direction": "credit",
+          "account_code": "1122",
+          "amount": 70000.0,
+          "party_code": "C001",
+          "project_code": "P001",
+          "item_no": "C-001/C-003"
+        }
+      ]
+    },
+    {
+      "case_id": "S04",
+      "ref_finance_index": "J14",
+      "title": "丁公司收款35,000.00元（结清期初30,000.00 + 超额5,000.00入客户待退款）",
+      "doc_type": "sale_receipt",
+      "data": {
+        "receipt_no": "SR-202601-0003",
+        "customer_code": "C002",
+        "bank_account_no": "DEMO-BANK-001",
+        "receipt_type": "receipt",
+        "receipt_date": "2026-01-17",
+        "amount": 35000.0,
+        "unallocated_amount": 5000.0,
+        "overpayment_mode": "customer_refund",
+        "bank_ref_no": "B011",
+        "allocations": [
+          {
+            "invoice_no": "SI-OPEN-002",
+            "item_no": "C-002",
+            "amount": 30000.0
+          }
+        ]
+      },
+      "expected_voucher_lines": [
+        {
+          "direction": "debit",
+          "account_code": "100201",
+          "amount": 35000.0,
+          "bank_account_no": "DEMO-BANK-001"
+        },
+        {
+          "direction": "credit",
+          "account_code": "1122",
+          "amount": 30000.0,
+          "party_code": "C002",
+          "project_code": "P002",
+          "item_no": "C-002"
+        },
+        {
+          "direction": "credit",
+          "account_code": "224101",
+          "amount": 5000.0,
+          "party_code": "C002",
+          "item_no": "C-002-OVER"
+        }
+      ]
+    },
+    {
+      "case_id": "S05",
+      "ref_finance_index": "J15",
+      "title": "退还丁公司部分多付款2,000.00元（余待退3,000.00）",
+      "doc_type": "sale_receipt",
+      "data": {
+        "receipt_no": "RF-202601-0001",
+        "customer_code": "C002",
+        "bank_account_no": "DEMO-BANK-001",
+        "receipt_type": "refund",
+        "receipt_date": "2026-01-18",
+        "amount": 2000.0,
+        "unallocated_amount": 0.0,
+        "bank_ref_no": "B012",
+        "allocations": []
+      },
+      "expected_voucher_lines": [
+        {
+          "direction": "debit",
+          "account_code": "224101",
+          "amount": 2000.0,
+          "party_code": "C002",
+          "item_no": "C-002-OVER"
+        },
+        {
+          "direction": "credit",
+          "account_code": "100201",
+          "amount": 2000.0,
+          "bank_account_no": "DEMO-BANK-001"
+        }
+      ]
+    },
+    {
+      "case_id": "S06",
+      "ref_finance_index": "J25",
+      "title": "甲公司已记账结算单红字折让（调减未税1,000.00 + 销项税60.00 = 1,060.00）",
+      "doc_type": "sale_credit_note",
+      "data": {
+        "credit_no": "CN-202601-0001",
+        "orig_invoice_no": "SI-202601-0001",
+        "customer_code": "C001",
+        "project_code": "P001",
+        "department_code": "D003",
+        "credit_type": "allowance",
+        "handle_mode": "offset_ar",
+        "credit_date": "2026-01-27",
+        "voucher_date": "2026-01-27",
+        "untaxed_amount": 1000.0,
+        "tax_amount": 60.0,
+        "total_amount": 1060.0,
+        "reason": "双方确认阶段咨询服务价款折让"
+      },
+      "expected_voucher": {
+        "is_red": 1,
+        "links_orig_voucher": true
+      },
+      "expected_voucher_lines": [
+        {
+          "direction": "debit",
+          "account_code": "1122",
+          "amount": -1060.0,
+          "party_code": "C001",
+          "project_code": "P001",
+          "item_no": "C-003"
+        },
+        {
+          "direction": "credit",
+          "account_code": "600101",
+          "amount": -1000.0,
+          "party_code": "C001",
+          "project_code": "P001",
+          "tax_rate": 0.06,
+          "tax_base_amount": -1000.0,
+          "tax_amount": -60.0
+        },
+        {
+          "direction": "credit",
+          "account_code": "222102",
+          "amount": -60.0,
+          "tax_rate": 0.06,
+          "tax_base_amount": -1000.0,
+          "tax_amount": -60.0
+        }
+      ],
+      "expected_orig_business_source_status_after_post": "corrected"
+    }
+  ],
+  "expected_answers_2026_01_end": {
+    "as_of_date": "2026-01-31",
+    "ar_1122_opening": 80000.0,
+    "ar_1122_debit_net": 104940.0,
+    "ar_1122_credit_net": 140000.0,
+    "ar_1122_closing": 44940.0,
+    "ar_by_customer": {
+      "C001": {
+        "SI-OPEN-001": 0.0,
+        "SI-202601-0001": 44940.0,
+        "total": 44940.0,
+        "aging_bucket": "not_due"
+      },
+      "C002": {
+        "SI-OPEN-002": 0.0,
+        "total": 0.0
+      }
+    },
+    "customer_refund_224101_closing_credit": 3000.0,
+    "income_600101_net_credit": 99000.0,
+    "vat_output_222102_net_credit": 5940.0,
+    "bank_100201_sale_net_inflow": 143000.0,
+    "reconcile_diff_sale_vs_gl": 0.0
+  },
+  "isolated_extension_scenarios": {
+    "description": "以下场景在独立副本中执行，不改变 2026-01 主测试账套标准答案",
+    "v2_sec_4_7_to_4_8_micro_case": {
+      "invoice": {
+        "invoice_no": "SI-TEST-0001",
+        "customer_code": "C001",
+        "project_code": "P001",
+        "voucher_date": "2026-02-02",
+        "due_date": "2026-03-04",
+        "item_no": "TEST-001",
+        "untaxed_amount": 1000.0,
+        "tax_amount": 60.0,
+        "total_amount": 1060.0,
+        "repeat_push_times": 3,
+        "expect_voucher_count": 1
+      },
+      "credit_note": {
+        "credit_no": "CN-TEST-0001",
+        "orig_invoice_no": "SI-TEST-0001",
+        "voucher_date": "2026-02-03",
+        "untaxed_amount": 100.0,
+        "tax_amount": 6.0,
+        "total_amount": 106.0
+      },
+      "expected_net": {
+        "ar": 954.0,
+        "income": 900.0,
+        "vat_output": 54.0
+      }
+    },
+    "advance_receipt_and_fulfillment": {
+      "ref": "配套测试账套 8.7(1)",
+      "advance_receipt": {
+        "receipt_no": "SR-202602-0001",
+        "customer_code": "C001",
+        "project_code": "P001",
+        "bank_account_no": "DEMO-BANK-001",
+        "receipt_type": "advance",
+        "receipt_date": "2026-02-05",
+        "amount": 10600.0,
+        "split_pending_vat": true,
+        "contract_liability_amount": 10000.0,
+        "pending_vat_amount": 600.0
+      },
+      "fulfillment_offset": {
+        "voucher_date": "2026-02-10",
+        "income_amount": 10000.0,
+        "vat_output_amount": 600.0,
+        "expected_contract_liability_closing": 0.0,
+        "expected_pending_vat_closing": 0.0
+      }
+    },
+    "recurring_template_february": {
+      "template_name": "甲公司年度运维按月结算",
+      "customer_code": "C001",
+      "project_code": "P001",
+      "item_code": "SRV-003",
+      "start_date": "2026-01-31",
+      "frequency": "monthly",
+      "interval_count": 1,
+      "day_of_month": -1,
+      "expected_feb_scheduled_date": "2026-02-28",
+      "expect_status_after_run": "draft",
+      "expect_duplicate_run_blocked": true
+    },
+    "guardrail_negative_cases": [
+      {
+        "id": "G01",
+        "action": "push_opening_invoice",
+        "target": "SI-OPEN-001",
+        "expect_ok": false,
+        "expect_reason_contains": "期初"
+      },
+      {
+        "id": "G02",
+        "action": "push_missing_project",
+        "customer_code": "C001",
+        "project_code": null,
+        "expect_ok": false,
+        "expect_reason_contains": "项目"
+      },
+      {
+        "id": "G03",
+        "action": "push_to_closed_period",
+        "voucher_date": "2026-01-20",
+        "period_closed": "2026-01",
+        "expect_ok": false,
+        "expect_reason_contains": "已结账"
+      },
+      {
+        "id": "G04",
+        "action": "push_to_locked_date",
+        "voucher_date": "2026-01-10",
+        "lock_date": "2026-01-15",
+        "expect_ok": false,
+        "expect_reason_contains": "锁定"
+      },
+      {
+        "id": "G05",
+        "action": "push_without_permission",
+        "user": "chenli",
+        "expect_ok": false,
+        "expect_status": 403
+      },
+      {
+        "id": "G06",
+        "action": "edit_posted_invoice",
+        "target": "SI-202601-0001",
+        "expect_ok": false,
+        "expect_reason_contains": "已记账"
+      },
+      {
+        "id": "G07",
+        "action": "over_credit_note",
+        "orig_invoice_no": "SI-202601-0001",
+        "credit_total": 106000.01,
+        "expect_ok": false,
+        "expect_reason_contains": "超过"
+      },
+      {
+        "id": "G08",
+        "action": "self_approve_credit_note",
+        "creator": "lintao",
+        "approver": "lintao",
+        "expect_ok": false,
+        "expect_reason_contains": "不能审批自己"
+      },
+      {
+        "id": "G09",
+        "action": "reject_and_resubmit",
+        "invoice_no": "SI-REJECT-0001",
+        "reject_reason": "项目选错",
+        "expect_business_source_after_reject": "returned",
+        "expect_business_source_after_resubmit": "pending"
+      }
+    ]
+  }
+}

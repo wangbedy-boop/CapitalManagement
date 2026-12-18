@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+
+# 运行时数据（SQLite 数据库 / 附件 / 备份）
+app/data/
+
+# 敏感配置（含 API Key；请复制 llm.config.example.json 为 llm.config.json 后填写自己的 Key）
+app/server/llm.config.json
+
+# 临时 / 调试脚本
+_*.mjs
+
+# 冗余压缩包（内容已解压在同名目录）
+*.zip
+
+# 操作系统 / 编辑器
+.DS_Store
+Thumbs.db

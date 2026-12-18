@@ -1,0 +1,132 @@
+[
+  {
+    "paragraph": 30,
+    "title": "系统物理结构",
+    "media": "word/media/image1.png"
+  },
+  {
+    "paragraph": 36,
+    "title": "系统框架",
+    "media": "word/media/image2.png"
+  },
+  {
+    "paragraph": 39,
+    "title": "系统日常业务总流程",
+    "media": "word/media/image3.png"
+  },
+  {
+    "paragraph": 40,
+    "title": "智能助手总流程",
+    "media": "word/media/image4.png"
+  },
+  {
+    "paragraph": 42,
+    "title": "财务核算流程",
+    "media": "word/media/image5.png"
+  },
+  {
+    "paragraph": 44,
+    "title": "业务协同流程",
+    "media": "word/media/image6.png"
+  },
+  {
+    "paragraph": 50,
+    "title": "登录与账套选择",
+    "media": "word/media/image7.png"
+  },
+  {
+    "paragraph": 55,
+    "title": "账簿及期间数据查询",
+    "media": "word/media/image8.png"
+  },
+  {
+    "paragraph": 57,
+    "title": "凭证处理",
+    "media": "word/media/image9.png"
+  },
+  {
+    "paragraph": 62,
+    "title": "附件管理",
+    "media": "word/media/image10.png"
+  },
+  {
+    "paragraph": 65,
+    "title": "基础资料维护",
+    "media": "word/media/image11.png"
+  },
+  {
+    "paragraph": 68,
+    "title": "往来结算与账龄",
+    "media": "word/media/image12.png"
+  },
+  {
+    "paragraph": 71,
+    "title": "银行对账",
+    "media": "word/media/image13.png"
+  },
+  {
+    "paragraph": 76,
+    "title": "业务岗位权限",
+    "media": "word/media/image14.jpeg"
+  },
+  {
+    "paragraph": 80,
+    "title": "销售管理",
+    "media": "word/media/image15.png"
+  },
+  {
+    "paragraph": 85,
+    "title": "用户及采购业务管理",
+    "media": "word/media/image16.png"
+  },
+  {
+    "paragraph": 88,
+    "title": "业务凭证追溯",
+    "media": "word/media/image17.png"
+  },
+  {
+    "paragraph": 90,
+    "title": "业务参数配置",
+    "media": "word/media/image18.png"
+  },
+  {
+    "paragraph": 95,
+    "title": "库存变动",
+    "media": "word/media/image19.png"
+  },
+  {
+    "paragraph": 99,
+    "title": "期间锁定与结账",
+    "media": "word/media/image20.png"
+  },
+  {
+    "paragraph": 104,
+    "title": "备份与恢复",
+    "media": "word/media/image21.png"
+  },
+  {
+    "paragraph": 108,
+    "title": "自然语言会话",
+    "media": "word/media/image22.png"
+  },
+  {
+    "paragraph": 111,
+    "title": "智能数据查询",
+    "media": "word/media/image23.png"
+  },
+  {
+    "paragraph": 115,
+    "title": "草稿辅助生成",
+    "media": "word/media/finance_extra.png"
+  },
+  {
+    "paragraph": 118,
+    "title": "草稿修改与作废",
+    "media": "word/media/image24.png"
+  },
+  {
+    "paragraph": 123,
+    "title": "会话历史与反馈",
+    "media": "word/media/image25.png"
+  }
+]

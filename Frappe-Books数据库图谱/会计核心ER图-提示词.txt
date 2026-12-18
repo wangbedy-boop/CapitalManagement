@@ -1,0 +1,12 @@
+Use case: infographic-diagram. Create ONE polished, readable Chinese-language entity relationship diagram for the manual journal / general ledger core of Frappe Books. Landscape 3:2 high resolution, white untextured page, restrained ink-blue text, fine blue-grey connectors, dark teal for GL header, soft pale blue or mint header fills for other cards. Elegant contemporary accounting textbook typography: bold large Chinese entity name, smaller exact English table name below, compact monospaced field identifiers. Small editorial title at upper left "会计核心 ER 图", with "Frappe Books" alongside in smaller type. Diagram occupies most of the page. Four uniformly sized rectangular schema cards, spacious precise 2 by 2 grid, only four straight connectors through the ample gutters. A building plan for the EXACT card locations and exact text, with each comma-separated field on its own line:
+TOP LEFT: 记账凭证 / Books Journal Entry / PK  name, posting_date, total_debit, total_credit.
+TOP RIGHT: 凭证明细 / Books Journal Entry Account / PK  name, parent, account, debit, credit.
+BOTTOM LEFT: 总账分录 / Books GL Entry / PK  name, voucher_type, voucher_no, account, debit, credit.
+BOTTOM RIGHT: 会计科目 / Books Account / PK  name, account_name, parent_account.
+Each header has two lines, the Chinese name then English entity. One divider between header and fields. Use PK only before name and for no other field.
+Precise ER topology: exactly four non-crossing lines along the four sides of the rectangle of cards. Each line joins adjacent card borders and has this text centered on a white background with a little breathing room. Plain lines, no arrowheads and NO extra cardinality signs (the following labels already express cardinality).
+Top horizontal link between 记账凭证 and 凭证明细 label "一张凭证含多行".
+Left vertical link between 记账凭证 and 总账分录 is dashed and label "凭证过账产生多条分录".
+Right vertical link between 凭证明细 and 会计科目 label "每行选一个科目".
+Bottom horizontal link between 总账分录 and 会计科目 label "每条分录记入一个科目" (can wrap in 2 lines).
+Never connect the two diagonal pairs. No additional entities, footer, icons, badges, illustrations, legend, shadows, gradients or explanatory paragraphs. Ensure fields match exactly, include PK name on all four. No text truncation, oversizing of page title or line crossings. Beautiful, straightforward, legible at normal zoom.

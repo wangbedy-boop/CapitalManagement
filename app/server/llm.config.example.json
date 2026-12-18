@@ -1,0 +1,5 @@
+{
+  "apiKey": "在此填写你的 DeepSeek API Key",
+  "baseUrl": "https://api.deepseek.com",
+  "model": "deepseek-chat"
+}

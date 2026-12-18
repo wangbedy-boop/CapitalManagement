@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧财管系统 V1.0</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- 登录页 -->
+  <div id="login-view" class="login-wrap" hidden>
+    <div class="login-card">
+      <h1>智慧财管系统</h1>
+      <p class="muted">明理工程技术服务有限公司 · V1.0</p>
+      <form id="login-form">
+        <label>用户名</label>
+        <input id="login-username" autocomplete="username" required />
+        <label>密码</label>
+        <input id="login-password" type="password" autocomplete="current-password" required />
+        <button type="submit" class="btn primary full">登 录</button>
+        <div id="login-msg" class="error-text"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="app-view" class="app" hidden>
+    <header class="topbar">
+      <div class="brand">智慧财管系统 V1.0</div>
+      <div class="company-select">
+        <label>当前账套</label>
+        <select id="company-select"></select>
+        <span id="company-status" class="badge"></span>
+      </div>
+      <div class="user-box">
+        <span id="user-name"></span>
+        <span id="user-role" class="muted"></span>
+        <button id="logout-btn" class="btn small">退出</button>
+      </div>
+    </header>
+    <div class="body">
+      <nav class="sidebar" id="sidebar"></nav>
+      <main class="content" id="content"></main>
+    </div>
+  </div>
+
+  <!-- 通用模态框 -->
+  <div id="modal-mask" class="modal-mask" hidden></div>
+  <div id="modal" class="modal" hidden>
+    <div class="modal-head">
+      <span id="modal-title"></span>
+      <button class="close" id="modal-close">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- 智能助手 -->
+  <button id="assistant-toggle" class="assistant-fab" hidden>智能助手</button>
+  <div id="assistant-panel" class="assistant-panel" hidden>
+    <div class="assistant-head">
+      <span>智能助手</span>
+      <span><button class="btn small" id="assistant-clear">清空对话</button> <button class="close" id="assistant-close">×</button></span>
+    </div>
+    <div class="assistant-body" id="assistant-body"></div>
+    <div class="assistant-foot">
+      <textarea id="assistant-input" rows="2" placeholder="问我系统数据，或让我新建采购订单/销售报价草稿…"></textarea>
+      <button class="btn primary" id="assistant-send">发送</button>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
