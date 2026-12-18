@@ -1,6 +1,0 @@
-p='软著申请/工作记录/结构修订/revise.py'
-s=open(p,encoding='utf-8-sig').read()
-s=s.replace("patch[target]=path.read_bytes();figure_manifest", "\n  if target in patch:\n   target='word/media/finance_extra.png';newrel=E.SubElement(rels,'{http://schemas.openxmlformats.org/package/2006/relationships}Relationship');newrel.set('Id','rIdFinanceExtra');newrel.set('Type','http://schemas.openxmlformats.org/officeDocument/2006/relationships/image');newrel.set('Target','media/finance_extra.png');blip.set('{'+ns['r']+'}embed','rIdFinanceExtra')\n  if target.endswith('.jpeg'):\n   import io\n   buf=io.BytesIO();Image.open(path).save(buf,format='JPEG',quality=95);patch[target]=buf.getvalue()\n  else:patch[target]=path.read_bytes()\n  figure_manifest")
-s=s.replace("patch['word/document.xml']=", "for t in x.findall('.//w:t',ns):\n if t.text and '救援队员个人模块功能设计' in t.text:t.text=t.text.replace('救援队员个人模块功能设计','财务核算模块功能设计')\npatch['word/_rels/document.xml.rels']=E.tostring(rels,xml_declaration=True,encoding='UTF-8',standalone=True)\npatch['word/document.xml']=")
-s=s.replace("for name in z.namelist():o.writestr(name,patch.get(name,z.read(name)))", "for name in z.namelist():o.writestr(name,patch.get(name,z.read(name)))\n for name in patch:\n  if name not in z.namelist():o.writestr(name,patch[name])")
-open(p,'w',encoding='utf-8').write(s)
