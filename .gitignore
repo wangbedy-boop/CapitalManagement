@@ -1,6 +1,7 @@
 # ===== 根目录白名单：只保留以下内容 =====
 /*
 !/.gitignore
+!/README.md
 !/app/
 !/Frappe-Books数据库图谱/
 !/开发资料/
